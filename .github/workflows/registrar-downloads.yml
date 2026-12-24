@@ -1,0 +1,53 @@
+# Consulta de hora em hora o contador oficial de downloads das releases e
+# guarda cada aumento no branch "metricas", sem tocar nas páginas do site.
+name: Registrar downloads
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: registrar-downloads
+
+jobs:
+  registrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Abrir o branch metricas
+        run: |
+          # Só cria o branch quando ele realmente não existe: uma falha de rede
+          # não pode recomeçar o histórico do zero.
+          if [ -n "$(git ls-remote --heads origin metricas)" ]; then
+            git fetch --depth 1 origin metricas
+            git worktree add -B metricas ../metricas FETCH_HEAD
+          else
+            git worktree add --detach ../metricas
+            cd ../metricas
+            git checkout --orphan metricas
+            git rm -rfq .
+          fi
+
+      - name: Atualizar o registro
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/registrar_downloads.py ../metricas
+
+      - name: Salvar se algo mudou
+        working-directory: ../metricas
+        run: |
+          git add downloads.csv README.md
+          if git diff --cached --quiet; then
+            echo "Nenhum download novo."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Registro de downloads"
+          git push origin HEAD:metricas
