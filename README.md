@@ -1,6 +1,6 @@
 # Downloads do Synir Þrumu
 
-**Total: 172 downloads.** O registro começou em 2026-12-23 21:54 (horário de Brasília).
+**Total: 177 downloads.** O registro começou em 2026-12-23 21:54 (horário de Brasília).
 
 O número é de downloads, não de pessoas: inclui testes, robôs e quem baixou mais de uma vez. O horário é o da verificação, feita de hora em hora.
 
@@ -8,7 +8,7 @@ O número é de downloads, não de pessoas: inclui testes, robôs e quem baixou 
 
 | Dia | Downloads |
 | --- | --- |
-| 2026-12-30 | 22 |
+| 2026-12-30 | 27 |
 | 2026-12-29 | 12 |
 | 2026-12-28 | 18 |
 | 2026-12-27 | 5 |
@@ -20,6 +20,7 @@ O número é de downloads, não de pessoas: inclui testes, robôs e quem baixou 
 
 | Quando | Versão | Downloads |
 | --- | --- | --- |
+| 2026-12-30 18:19 | v2.38 | 5 |
 | 2026-12-30 11:25 | v2.38 | 6 |
 | 2026-12-30 03:16 | v2.35 | 5 |
 | 2026-12-30 03:16 | v2.36 | 4 |
@@ -46,7 +47,7 @@ O número é de downloads, não de pessoas: inclui testes, robôs e quem baixou 
 
 | Versão | Downloads |
 | --- | --- |
-| v2.38 | 6 |
+| v2.38 | 11 |
 | v2.35 | 25 |
 | v2.36 | 4 |
 | v2.37 | 7 |
